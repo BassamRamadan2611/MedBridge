@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedBridge | محرّك التكامل الطبي HL7 و FHIR</title>
 <meta name="description" content="MedBridge محرّك تكامل طبي بيربط نظام المستشفى (HIS) بالأشعة (RIS) والمعامل وأي نظام تاني باستخدام HL7 v2 و FHIR R4، ويشتغل على سيرفراتك.">
 <meta property="og:title" content="MedBridge | خلّي أنظمة المستشفى تتكلم مع بعض">
@@ -41,7 +41,7 @@ section{padding:96px 0}
 .head .lead{margin-top:14px}
 
 /* nav */
-header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 header.nav.solid{background:rgba(4,29,32,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:22px;direction:ltr}
@@ -107,7 +107,7 @@ header.nav.solid{background:rgba(4,29,32,.92);backdrop-filter:blur(10px);box-sha
 .step.lit .n{background:#14a3b3;color:var(--night);box-shadow:0 0 0 10px rgba(20,163,179,.18)}
 .step h3{font-size:19px}
 .step p{color:#b8d9dc;font-size:15.5px;margin-top:6px}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}.step{display:grid;grid-template-columns:68px 1fr;gap:16px;text-align:start;align-items:center}.step .n{margin:0}}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}.step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;text-align:start;align-items:start}.step .n{width:60px;height:60px;font-size:23px}.step .n{margin:0}}
 
 /* features */
 .feat{display:flex;flex-direction:column}
@@ -157,6 +157,46 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .wa{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:bob 3s ease-in-out infinite}
 .wa svg{width:32px;height:32px;fill:#fff}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.navend{display:flex;align-items:center;gap:10px}
+.nav .btn{white-space:nowrap}
+.menu{display:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mnav{background:rgba(4,29,32,.97);border-top:1px solid rgba(255,255,255,.08);padding:8px 20px 16px;display:grid}
+.mnav[hidden]{display:none}
+.mnav a{color:#e6f4f5;text-decoration:none;font-weight:700;font-size:18px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mnav a:last-child{border-bottom:0}
+@media(max-width:900px){.menu{display:flex}header.nav.open{background:rgba(4,29,32,.97)}}
+@media(min-width:901px){.mnav{display:none!important}}
+@media(max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .head{margin-bottom:32px}
+  .lead,.hero .lead{font-size:17px}
+  .hero{padding:108px 0 64px}
+  .hero h1{font-size:clamp(32px,9vw,40px)}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn{justify-content:center}
+  .chips{justify-content:flex-start;direction:rtl;margin-top:26px}
+  .nav .wrap{height:64px}
+  .brand{font-size:19px}.brand svg{width:32px;height:32px}
+  .nav .btn{min-height:40px;padding:0 14px;font-size:14px}
+  .card,.pain{padding:20px}
+  .panel{padding:26px 22px}
+  .ways{gap:12px;margin-top:30px}
+  .way{flex-direction:row;justify-content:flex-start;text-align:start;gap:14px;padding:16px 18px}
+  .way svg{width:30px;height:30px;flex:none}
+  .way span{order:3;margin-inline-start:auto;font-size:14px}
+  .way b{font-size:16px;overflow-wrap:normal;white-space:nowrap}
+  summary{font-size:16.5px}
+  .wa{width:54px;height:54px;left:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  footer .wrap{flex-direction:column}
+}
+@media(max-width:350px){.nav .btn{display:none}.way b{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -171,8 +211,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <nav class="links" aria-label="الأقسام">
       <a href="#who">لمين؟</a><a href="#how">شغّالة إزاي؟</a><a href="#features">المميزات</a><a href="#faq">أسئلة</a>
     </nav>
-    <a class="btn btn-acc" href="#contact">اطلب عرض تجريبي</a>
+    <div class="navend">
+      <a class="btn btn-acc" href="#contact">اطلب عرض تجريبي</a>
+      <button class="menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="القائمة" hidden>
+    <a href="#who">لمين؟</a><a href="#how">شغّالة إزاي؟</a><a href="#features">المميزات</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل معانا</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -274,11 +320,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <p class="lead">كل رسالة بتعدّي على نفس الخطوات، وكل خطوة متسجّلة وتقدر تشوفها.</p>
     </div>
     <div class="steps" id="steps">
-      <div class="step reveal"><div class="n">1</div><h3>تستقبل</h3><p>من أي نظام عبر MLLP أو HTTP أو FHIR، وترد فورًا بـ ACK.</p></div>
-      <div class="step reveal d1"><div class="n">2</div><h3>تتحقق</h3><p>تتأكد إن الرسالة سليمة وتمنع التكرار وتفلتر اللي مش مطلوب.</p></div>
-      <div class="step reveal d2"><div class="n">3</div><h3>تحوّل</h3><p>HL7 ⇄ FHIR، وتعدّل الحقول والأكواد بقواعد وجداول ترجمة.</p></div>
-      <div class="step reveal d3"><div class="n">4</div><h3>توجّه</h3><p>قواعد توجيه بشروط بصرية تحدد كل رسالة تروح لمين.</p></div>
-      <div class="step reveal d4"><div class="n">5</div><h3>تسلّم وتتابع</h3><p>توصيل بالترتيب، إعادة محاولة تلقائية، ومتابعة لحد التأكيد.</p></div>
+      <div class="step reveal"><div class="n">1</div><div><h3>تستقبل</h3><p>من أي نظام عبر MLLP أو HTTP أو FHIR، وترد فورًا بـ ACK.</p></div></div>
+      <div class="step reveal d1"><div class="n">2</div><div><h3>تتحقق</h3><p>تتأكد إن الرسالة سليمة وتمنع التكرار وتفلتر اللي مش مطلوب.</p></div></div>
+      <div class="step reveal d2"><div class="n">3</div><div><h3>تحوّل</h3><p>HL7 ⇄ FHIR، وتعدّل الحقول والأكواد بقواعد وجداول ترجمة.</p></div></div>
+      <div class="step reveal d3"><div class="n">4</div><div><h3>توجّه</h3><p>قواعد توجيه بشروط بصرية تحدد كل رسالة تروح لمين.</p></div></div>
+      <div class="step reveal d4"><div class="n">5</div><div><h3>تسلّم وتتابع</h3><p>توصيل بالترتيب، إعادة محاولة تلقائية، ومتابعة لحد التأكيد.</p></div></div>
     </div>
   </div>
 </section>
@@ -368,6 +414,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+  const btn = document.getElementById("menuBtn"), menu = document.getElementById("mnav");
+  const setMenu = (open) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
+  btn.addEventListener("click", () => setMenu(menu.hidden));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("resize", () => { if (innerWidth > 900) setMenu(false); });
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: 0.15 });
