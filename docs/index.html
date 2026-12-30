@@ -8,12 +8,18 @@
 <meta property="og:title" content="MedBridge | خلّي أنظمة المستشفى تتكلم مع بعض">
 <meta property="og:description" content="محرّك تكامل طبي HL7 v2 و FHIR R4: استقبال، تحقق، تحويل، توجيه، ومتابعة لحظية لكل رسالة. على سيرفراتك وبياناتك عندك.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="assets/poster.jpg">
 <meta name="theme-color" content="#0a5f6a">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="ar" href="https://bassamramadan2611.github.io/MedBridge/">
+<link rel="alternate" hreflang="en" href="https://bassamramadan2611.github.io/MedBridge/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bassamramadan2611.github.io/MedBridge/">
+<script>try{var l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("mb-lang");if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 <style>
 :root{--ink:#0d1b24;--muted:#4b5d68;--teal:#0b7480;--teal-2:#14a3b3;--deep:#062a2e;--night:#041d20;--mint:#e3f4f5;--acc:#ff6a48;--line:#dbe7ea;--paper:#ffffff;--soft:#f3f8f9}
 *{box-sizing:border-box;min-width:0}
@@ -123,7 +129,7 @@ header.nav.solid{background:rgba(4,29,32,.92);backdrop-filter:blur(10px);box-sha
 .v p{color:var(--muted);font-size:16px}
 .panel{background:linear-gradient(160deg,var(--deep),var(--night));color:#fff;border-radius:26px;padding:34px}
 .panel h3{font-size:24px}
-.panel ol{margin:18px 0 0;padding:0 22px 0 0;display:grid;gap:12px;color:#c8e4e7}
+.panel ol{margin:18px 0 0;padding:0;padding-inline-start:22px;display:grid;gap:12px;color:#c8e4e7}
 .panel ol b{color:#fff}
 @media(max-width:900px){.value{grid-template-columns:minmax(0,1fr)}}
 
@@ -154,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
-.wa{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:bob 3s ease-in-out infinite}
+.wa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:bob 3s ease-in-out infinite}
 .wa svg{width:32px;height:32px;fill:#fff}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .navend{display:flex;align-items:center;gap:10px}
@@ -188,15 +194,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .card,.pain{padding:20px}
   .panel{padding:26px 22px}
   .ways{gap:12px;margin-top:30px}
-  .way{flex-direction:row;justify-content:flex-start;text-align:start;gap:14px;padding:16px 18px}
-  .way svg{width:30px;height:30px;flex:none}
-  .way span{order:3;margin-inline-start:auto;font-size:14px}
-  .way b{font-size:16px;overflow-wrap:normal;white-space:nowrap}
+  .way{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-areas:"i l" "i v";column-gap:14px;row-gap:0;align-items:center;text-align:start;padding:14px 18px}
+  .way svg{grid-area:i;width:30px;height:30px}
+  .way span{grid-area:l;font-size:13.5px;line-height:1.4}
+  .way b{grid-area:v;justify-self:start;font-size:16px;line-height:1.5;overflow-wrap:normal;white-space:nowrap}
   summary{font-size:16.5px}
-  .wa{width:54px;height:54px;left:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .wa{width:54px;height:54px;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
   footer .wrap{flex-direction:column}
 }
-@media(max-width:350px){.nav .btn{display:none}.way b{font-size:14.5px}}
+@media(max-width:350px){.way b{font-size:14px}.way{padding:14px;column-gap:12px}.wrap{padding:0 16px}}
+@media(max-width:560px){html[dir=ltr] .way b{font-size:14.5px;letter-spacing:-.01em}}
+@media(max-width:350px){html[dir=ltr] .way b{font-size:13.5px}}
+/* language */
+.lang{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:transparent;color:#e6f4f5;font:700 15px/1 Inter,Cairo,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.lang:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45)}
+.lang:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lang svg{width:18px;height:18px;stroke:#5fd3de;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lang .short{display:none}
+html[lang=ar] .lang b{font-family:Cairo,sans-serif}
+@media(max-width:560px){.lang{min-height:40px;padding:0 11px}.lang .long{display:none}.lang .short{display:inline}}
+@media(max-width:430px){.nav .btn{display:none}}
+html[dir=ltr] body{font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.65}
+html[dir=ltr] h1,html[dir=ltr] h2{letter-spacing:-.025em;font-weight:800}
+html[dir=ltr] h3{letter-spacing:-.01em}
+html[dir=ltr] .chips{direction:ltr;justify-content:flex-start}
+html[dir=ltr] .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+html[dir=ltr] .node text{font-family:Inter,sans-serif}
+.mnav a.go{margin-top:10px;border:0;border-radius:999px;background:var(--acc);color:#fff;text-align:center;padding:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -208,16 +232,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#14a3b3"/><stop offset="1" stop-color="#0a5f6a"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M6 21c3-7.5 17-7.5 20 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M6 17h5l2-4 3 8 2.5-5H26" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Med<b>Bridge</b></span>
     </a>
-    <nav class="links" aria-label="الأقسام">
-      <a href="#who">لمين؟</a><a href="#how">شغّالة إزاي؟</a><a href="#features">المميزات</a><a href="#faq">أسئلة</a>
+    <nav class="links" aria-label="الأقسام" data-i18n-aria="nav.sections">
+      <a href="#who" data-i18n="nav.who">لمين؟</a><a href="#how" data-i18n="nav.how">شغّالة إزاي؟</a><a href="#features" data-i18n="nav.features">المميزات</a><a href="#faq" data-i18n="nav.faq">أسئلة</a>
     </nav>
     <div class="navend">
-      <a class="btn btn-acc" href="#contact">اطلب عرض تجريبي</a>
-      <button class="menu" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch to English" data-i18n-aria="lang.aria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/></svg><b class="long" data-i18n="lang.long">English</b><b class="short" data-i18n="lang.short">EN</b></button>
+      <a class="btn btn-acc" href="#contact" data-i18n="nav.demo">اطلب عرض تجريبي</a>
+      <button class="menu" id="menuBtn" type="button" aria-label="القائمة" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" aria-label="القائمة" hidden>
-    <a href="#who">لمين؟</a><a href="#how">شغّالة إزاي؟</a><a href="#features">المميزات</a><a href="#faq">أسئلة شائعة</a><a href="#contact">تواصل معانا</a>
+  <nav class="mnav" id="mnav" aria-label="القائمة" data-i18n-aria="nav.menu" hidden>
+    <a href="#who" data-i18n="nav.who">لمين؟</a><a href="#how" data-i18n="nav.how">شغّالة إزاي؟</a><a href="#features" data-i18n="nav.features">المميزات</a><a href="#faq" data-i18n="nav.faqLong">أسئلة شائعة</a><a href="#contact" data-i18n="nav.contact">تواصل معانا</a><a class="go" href="#demo" data-i18n="nav.demo">اطلب عرض تجريبي</a>
   </nav>
 </header>
 
@@ -225,18 +250,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1 class="reveal">خلّي أنظمة المستشفى <span>تتكلم مع بعض</span></h1>
-      <p class="lead reveal d1">MedBridge محرّك تكامل طبي بيربط نظام المستشفى بالأشعة والمعامل وأي نظام تاني. بيستقبل الرسائل، يتأكد منها، يحوّلها، ويوصّلها للمكان الصح، وانت متابع كل رسالة لحظة بلحظة.</p>
+      <h1 class="reveal" data-i18n="hero.title">خلّي أنظمة المستشفى <span>تتكلم مع بعض</span></h1>
+      <p class="lead reveal d1" data-i18n="hero.lead">MedBridge محرّك تكامل طبي بيربط نظام المستشفى بالأشعة والمعامل وأي نظام تاني. بيستقبل الرسائل، يتأكد منها، يحوّلها، ويوصّلها للمكان الصح، وانت متابع كل رسالة لحظة بلحظة.</p>
       <div class="cta reveal d2">
-        <a class="btn btn-acc" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" target="_blank" rel="noopener">
+        <a class="btn btn-acc" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" data-i18n-href="link.wa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
-          كلّمنا واتساب</a>
-        <a class="btn btn-ghost" href="#how">شوف بيشتغل إزاي</a>
+          <span data-i18n="hero.wa">كلّمنا واتساب</span></a>
+        <a class="btn btn-ghost" href="#how" data-i18n="hero.how">شوف بيشتغل إزاي</a>
       </div>
       <div class="chips reveal d3"><span class="chip">HL7 v2</span><span class="chip">FHIR R4</span><span class="chip">MLLP</span><span class="chip">HTTP / REST</span><span class="chip">SQL Server</span></div>
     </div>
 
-    <div class="scene reveal d2" aria-label="رسم متحرك: رسالة من نظام المستشفى تمر عبر MedBridge إلى نظام الأشعة والنتيجة ترجع">
+    <div class="scene reveal d2" data-i18n-aria="hero.scene" aria-label="رسم متحرك: رسالة من نظام المستشفى تمر عبر MedBridge إلى نظام الأشعة والنتيجة ترجع">
       <svg viewBox="0 0 560 460" role="img">
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -249,10 +274,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         </defs>
         <use href="#p1" class="wire"/><use href="#p2" class="wire"/><use href="#p3" class="wire"/><use href="#p4" class="wire"/>
 
-        <g class="node float"><rect x="410" y="62" width="130" height="96" rx="20"/><text x="475" y="108" text-anchor="middle" font-size="28">HIS</text><text class="sub" x="475" y="136" text-anchor="middle" font-size="15">المستشفى</text></g>
-        <g class="node float" style="animation-delay:-2s"><rect x="20" y="62" width="130" height="96" rx="20"/><text x="85" y="108" text-anchor="middle" font-size="28">RIS</text><text class="sub" x="85" y="136" text-anchor="middle" font-size="15">الأشعة</text></g>
-        <g class="node float" style="animation-delay:-4s"><rect x="20" y="302" width="130" height="96" rx="20"/><text x="85" y="348" text-anchor="middle" font-size="28">LIS</text><text class="sub" x="85" y="376" text-anchor="middle" font-size="15">المعمل</text></g>
-        <g class="node float" style="animation-delay:-1s"><rect x="410" y="302" width="130" height="96" rx="20"/><text x="475" y="348" text-anchor="middle" font-size="26">FHIR</text><text class="sub" x="475" y="376" text-anchor="middle" font-size="15">أنظمة حديثة</text></g>
+        <g class="node float"><rect x="410" y="62" width="130" height="96" rx="20"/><text x="475" y="108" text-anchor="middle" font-size="28">HIS</text><text class="sub" x="475" y="136" text-anchor="middle" font-size="15" data-i18n="scene.his">المستشفى</text></g>
+        <g class="node float" style="animation-delay:-2s"><rect x="20" y="62" width="130" height="96" rx="20"/><text x="85" y="108" text-anchor="middle" font-size="28">RIS</text><text class="sub" x="85" y="136" text-anchor="middle" font-size="15" data-i18n="scene.ris">الأشعة</text></g>
+        <g class="node float" style="animation-delay:-4s"><rect x="20" y="302" width="130" height="96" rx="20"/><text x="85" y="348" text-anchor="middle" font-size="28">LIS</text><text class="sub" x="85" y="376" text-anchor="middle" font-size="15" data-i18n="scene.lis">المعمل</text></g>
+        <g class="node float" style="animation-delay:-1s"><rect x="410" y="302" width="130" height="96" rx="20"/><text x="475" y="348" text-anchor="middle" font-size="26">FHIR</text><text class="sub" x="475" y="376" text-anchor="middle" font-size="15" data-i18n="scene.fhir">أنظمة حديثة</text></g>
 
         <g class="core">
           <circle cx="280" cy="230" r="98" fill="rgba(20,163,179,.08)" class="pulse"/>
@@ -284,15 +309,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="problem">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">المشكلة</span>
-      <h2>كل نظام عندك بيتكلم لغة مختلفة</h2>
-      <p class="lead">ولما الأنظمة متتكلمش مع بعض، الشغل بيرجع للورق والتليفون، والوقت والفلوس بيضيعوا.</p>
+      <span class="eyebrow" data-i18n="problem.eyebrow">المشكلة</span>
+      <h2 data-i18n="problem.title">كل نظام عندك بيتكلم لغة مختلفة</h2>
+      <p class="lead" data-i18n="problem.lead">ولما الأنظمة متتكلمش مع بعض، الشغل بيرجع للورق والتليفون، والوقت والفلوس بيضيعوا.</p>
     </div>
     <div class="grid g2">
-      <div class="pain reveal"><i>!</i><div><b>بيانات بتتكتب أكتر من مرة</b><p>الموظف بيدخّل بيانات المريض والطلب في كل نظام بإيده، ومع كل مرة فيه احتمال غلطة.</p></div></div>
-      <div class="pain reveal d1"><i>!</i><div><b>نتايج بتتأخر أو بتضيع</b><p>تقرير الأشعة أو المعمل جاهز، بس مبيوصلش للدكتور في الوقت الصح، ومحدش عارف وقف فين.</p></div></div>
-      <div class="pain reveal d2"><i>!</i><div><b>كل ربط جديد مشروع برمجة</b><p>كل جهاز أو نظام جديد محتاج كود مخصوص، وأي تعديل بسيط بياخد وقت ومجهود.</p></div></div>
-      <div class="pain reveal d3"><i>!</i><div><b>مفيش رؤية لحركة البيانات</b><p>لما رسالة تفشل، محدش بيعرف إلا لما مريض أو دكتور يشتكي.</p></div></div>
+      <div class="pain reveal"><i>!</i><div><b data-i18n="pain1.t">بيانات بتتكتب أكتر من مرة</b><p data-i18n="pain1.d">الموظف بيدخّل بيانات المريض والطلب في كل نظام بإيده، ومع كل مرة فيه احتمال غلطة.</p></div></div>
+      <div class="pain reveal d1"><i>!</i><div><b data-i18n="pain2.t">نتايج بتتأخر أو بتضيع</b><p data-i18n="pain2.d">تقرير الأشعة أو المعمل جاهز، بس مبيوصلش للدكتور في الوقت الصح، ومحدش عارف وقف فين.</p></div></div>
+      <div class="pain reveal d2"><i>!</i><div><b data-i18n="pain3.t">كل ربط جديد مشروع برمجة</b><p data-i18n="pain3.d">كل جهاز أو نظام جديد محتاج كود مخصوص، وأي تعديل بسيط بياخد وقت ومجهود.</p></div></div>
+      <div class="pain reveal d3"><i>!</i><div><b data-i18n="pain4.t">مفيش رؤية لحركة البيانات</b><p data-i18n="pain4.d">لما رسالة تفشل، محدش بيعرف إلا لما مريض أو دكتور يشتكي.</p></div></div>
     </div>
   </div>
 </section>
@@ -300,14 +325,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="who">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">لمين بالظبط؟</span>
-      <h2>معمول لكل جهة محتاجة أنظمتها تشتغل كفريق واحد</h2>
+      <span class="eyebrow" data-i18n="who.eyebrow">لمين بالظبط؟</span>
+      <h2 data-i18n="who.title">معمول لكل جهة محتاجة أنظمتها تشتغل كفريق واحد</h2>
     </div>
     <div class="grid g4">
-      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V7h16v14M2 21h20M10 21v-4h4v4M12 9v4M10 11h4"/></svg></div><h3>المستشفيات والمراكز الطبية</h3><p>تربط نظام المستشفى بالأشعة والمعامل والصيدلية وأي نظام تاني من مكان واحد.</p></div>
-      <div class="card reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-4 3 2 4-5"/></svg></div><h3>مراكز الأشعة والمعامل</h3><p>تستقبل الطلبات أوتوماتيك من المستشفيات وترجّع النتايج والتقارير من غير تدخل يدوي.</p></div>
-      <div class="card reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></div><h3>فرق الـ IT في القطاع الصحي</h3><p>تدير كل الربط والمتابعة وإعادة الإرسال من بوابة واحدة بدل سكريبتات متفرقة.</p></div>
-      <div class="card reveal d3"><div class="ico"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>شركات البرمجيات الطبية</h3><p>تربط منتجها بأي مستشفى بسرعة، وتدعم HL7 و FHIR من غير ما تبني محرّك من الصفر.</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V7h16v14M2 21h20M10 21v-4h4v4M12 9v4M10 11h4"/></svg></div><h3 data-i18n="who1.t">المستشفيات والمراكز الطبية</h3><p data-i18n="who1.d">تربط نظام المستشفى بالأشعة والمعامل والصيدلية وأي نظام تاني من مكان واحد.</p></div>
+      <div class="card reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-4 3 2 4-5"/></svg></div><h3 data-i18n="who2.t">مراكز الأشعة والمعامل</h3><p data-i18n="who2.d">تستقبل الطلبات أوتوماتيك من المستشفيات وترجّع النتايج والتقارير من غير تدخل يدوي.</p></div>
+      <div class="card reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></div><h3 data-i18n="who3.t">فرق الـ IT في القطاع الصحي</h3><p data-i18n="who3.d">تدير كل الربط والمتابعة وإعادة الإرسال من بوابة واحدة بدل سكريبتات متفرقة.</p></div>
+      <div class="card reveal d3"><div class="ico"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3 data-i18n="who4.t">شركات البرمجيات الطبية</h3><p data-i18n="who4.d">تربط منتجها بأي مستشفى بسرعة، وتدعم HL7 و FHIR من غير ما تبني محرّك من الصفر.</p></div>
     </div>
   </div>
 </section>
@@ -315,16 +340,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="how" id="how">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow" style="color:#5fd3de">شغّالة إزاي؟</span>
-      <h2>من لحظة ما الرسالة توصل لحد ما النتيجة ترجع</h2>
-      <p class="lead">كل رسالة بتعدّي على نفس الخطوات، وكل خطوة متسجّلة وتقدر تشوفها.</p>
+      <span class="eyebrow" style="color:#5fd3de" data-i18n="how.eyebrow">شغّالة إزاي؟</span>
+      <h2 data-i18n="how.title">من لحظة ما الرسالة توصل لحد ما النتيجة ترجع</h2>
+      <p class="lead" data-i18n="how.lead">كل رسالة بتعدّي على نفس الخطوات، وكل خطوة متسجّلة وتقدر تشوفها.</p>
     </div>
     <div class="steps" id="steps">
-      <div class="step reveal"><div class="n">1</div><div><h3>تستقبل</h3><p>من أي نظام عبر MLLP أو HTTP أو FHIR، وترد فورًا بـ ACK.</p></div></div>
-      <div class="step reveal d1"><div class="n">2</div><div><h3>تتحقق</h3><p>تتأكد إن الرسالة سليمة وتمنع التكرار وتفلتر اللي مش مطلوب.</p></div></div>
-      <div class="step reveal d2"><div class="n">3</div><div><h3>تحوّل</h3><p>HL7 ⇄ FHIR، وتعدّل الحقول والأكواد بقواعد وجداول ترجمة.</p></div></div>
-      <div class="step reveal d3"><div class="n">4</div><div><h3>توجّه</h3><p>قواعد توجيه بشروط بصرية تحدد كل رسالة تروح لمين.</p></div></div>
-      <div class="step reveal d4"><div class="n">5</div><div><h3>تسلّم وتتابع</h3><p>توصيل بالترتيب، إعادة محاولة تلقائية، ومتابعة لحد التأكيد.</p></div></div>
+      <div class="step reveal"><div class="n">1</div><div><h3 data-i18n="step1.t">تستقبل</h3><p data-i18n="step1.d">من أي نظام عبر MLLP أو HTTP أو FHIR، وترد فورًا بـ ACK.</p></div></div>
+      <div class="step reveal d1"><div class="n">2</div><div><h3 data-i18n="step2.t">تتحقق</h3><p data-i18n="step2.d">تتأكد إن الرسالة سليمة وتمنع التكرار وتفلتر اللي مش مطلوب.</p></div></div>
+      <div class="step reveal d2"><div class="n">3</div><div><h3 data-i18n="step3.t">تحوّل</h3><p data-i18n="step3.d">HL7 ⇄ FHIR، وتعدّل الحقول والأكواد بقواعد وجداول ترجمة.</p></div></div>
+      <div class="step reveal d3"><div class="n">4</div><div><h3 data-i18n="step4.t">توجّه</h3><p data-i18n="step4.d">قواعد توجيه بشروط بصرية تحدد كل رسالة تروح لمين.</p></div></div>
+      <div class="step reveal d4"><div class="n">5</div><div><h3 data-i18n="step5.t">تسلّم وتتابع</h3><p data-i18n="step5.d">توصيل بالترتيب، إعادة محاولة تلقائية، ومتابعة لحد التأكيد.</p></div></div>
     </div>
   </div>
 </section>
@@ -332,19 +357,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="features">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">المميزات</span>
-      <h2>كل اللي تحتاجه للتكامل الطبي في منتج واحد</h2>
+      <span class="eyebrow" data-i18n="feat.eyebrow">المميزات</span>
+      <h2 data-i18n="feat.title">كل اللي تحتاجه للتكامل الطبي في منتج واحد</h2>
     </div>
     <div class="grid g3">
-      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>HL7 v2 كامل</h3><p>استقبال وإرسال عبر MLLP، تحقق من البنية، ورسائل ADT و ORM و ORU وغيرها مع ACK أوتوماتيك.</p><span class="tag">HL7 v2 · MLLP · ACK</span></div>
-      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>FHIR R4</h3><p>تحويل HL7 إلى FHIR والعكس: المريض والطلبات والتقارير، وإرسال واستقبال FHIR عبر REST.</p><span class="tag">FHIR R4 · REST</span></div>
-      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg></div><h3>مصمّم بصري للربط</h3><p>ترسم مسار الرسائل وتكتب شروط التوجيه وقواعد التحويل من الشاشة، من غير كتابة كود.</p><span class="tag">Designer · Routing</span></div>
-      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3>ولا رسالة تضيع</h3><p>إعادة محاولة تلقائية، قائمة للرسائل المتعثرة، وإعادة إرسال بضغطة زرار مع تسجيل مين عمل إيه.</p><span class="tag">Retry · Replay</span></div>
-      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>متابعة لحظية</h3><p>لوحة تحكم بحالة كل واجهة، ومستكشف رسائل تبحث فيه برقم المريض أو الطلب وتشوف رحلة الرسالة كاملة.</p><span class="tag">Dashboard · Explorer</span></div>
-      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 17 3 12l4-5M17 7l4 5-4 5"/><path d="M14 5l-4 14"/></svg></div><h3>استوديو التحويل</h3><p>اعرض PDF من Base64 مباشرة، حوّل ملفات لـ Base64، و HL7 ⇄ FHIR، وحمّل النتيجة في ثواني.</p><span class="tag">Base64 · PDF · HL7 · FHIR</span></div>
-      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>أمان وخصوصية</h3><p>صلاحيات حسب الدور، تشفير بيانات الاتصال، إخفاء بيانات المرضى في السجلات، وسجل تدقيق لكل عملية.</p><span class="tag">RBAC · Audit · PHI masking</span></div>
-      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"/></svg></div><h3>على سيرفراتك</h3><p>يشتغل داخل المستشفى على Windows Server و SQL Server و IIS. بياناتك ما بتخرجش برّه.</p><span class="tag">On-premises · SQL Server</span></div>
-      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></div><h3>قابل للتوسع</h3><p>إضافات (Plugins) لتحويلات خاصة، وربط مباشر بقواعد بيانات SQL Server بإذنك وبشكل موثّق.</p><span class="tag">Plugins · Adapters</span></div>
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3 data-i18n="feat1.t">HL7 v2 كامل</h3><p data-i18n="feat1.d">استقبال وإرسال عبر MLLP، تحقق من البنية، ورسائل ADT و ORM و ORU وغيرها مع ACK أوتوماتيك.</p><span class="tag">HL7 v2 · MLLP · ACK</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3 data-i18n="feat2.t">FHIR R4</h3><p data-i18n="feat2.d">تحويل HL7 إلى FHIR والعكس: المريض والطلبات والتقارير، وإرسال واستقبال FHIR عبر REST.</p><span class="tag">FHIR R4 · REST</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg></div><h3 data-i18n="feat3.t">مصمّم بصري للربط</h3><p data-i18n="feat3.d">ترسم مسار الرسائل وتكتب شروط التوجيه وقواعد التحويل من الشاشة، من غير كتابة كود.</p><span class="tag">Designer · Routing</span></div>
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3 data-i18n="feat4.t">ولا رسالة تضيع</h3><p data-i18n="feat4.d">إعادة محاولة تلقائية، قائمة للرسائل المتعثرة، وإعادة إرسال بضغطة زرار مع تسجيل مين عمل إيه.</p><span class="tag">Retry · Replay</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3 data-i18n="feat5.t">متابعة لحظية</h3><p data-i18n="feat5.d">لوحة تحكم بحالة كل واجهة، ومستكشف رسائل تبحث فيه برقم المريض أو الطلب وتشوف رحلة الرسالة كاملة.</p><span class="tag">Dashboard · Explorer</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 17 3 12l4-5M17 7l4 5-4 5"/><path d="M14 5l-4 14"/></svg></div><h3 data-i18n="feat6.t">استوديو التحويل</h3><p data-i18n="feat6.d">اعرض PDF من Base64 مباشرة، حوّل ملفات لـ Base64، و HL7 ⇄ FHIR، وحمّل النتيجة في ثواني.</p><span class="tag">Base64 · PDF · HL7 · FHIR</span></div>
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="feat7.t">أمان وخصوصية</h3><p data-i18n="feat7.d">صلاحيات حسب الدور، تشفير بيانات الاتصال، إخفاء بيانات المرضى في السجلات، وسجل تدقيق لكل عملية.</p><span class="tag">RBAC · Audit · PHI masking</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"/></svg></div><h3 data-i18n="feat8.t">على سيرفراتك</h3><p data-i18n="feat8.d">يشتغل داخل المستشفى على Windows Server و SQL Server و IIS. بياناتك ما بتخرجش برّه.</p><span class="tag">On-premises · SQL Server</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></div><h3 data-i18n="feat9.t">قابل للتوسع</h3><p data-i18n="feat9.d">إضافات (Plugins) لتحويلات خاصة، وربط مباشر بقواعد بيانات SQL Server بإذنك وبشكل موثّق.</p><span class="tag">Plugins · Adapters</span></div>
     </div>
   </div>
 </section>
@@ -353,25 +378,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap value">
     <div>
       <div class="head reveal" style="margin-bottom:28px">
-        <span class="eyebrow">هتكسب إيه؟</span>
-        <h2>وقت أقل، أخطاء أقل، وتحكم كامل</h2>
+        <span class="eyebrow" data-i18n="value.eyebrow">هتكسب إيه؟</span>
+        <h2 data-i18n="value.title">وقت أقل، أخطاء أقل، وتحكم كامل</h2>
       </div>
       <div class="vlist">
-        <div class="v reveal"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>ربط أسرع</b><p>واجهة جديدة بتتعمل بالإعدادات من البوابة بدل مشروع برمجة.</p></div></div>
-        <div class="v reveal d1"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>إدخال يدوي أقل</b><p>بيانات المريض والطلب بتتنقل أوتوماتيك بين الأنظمة.</p></div></div>
-        <div class="v reveal d2"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>مشاكل بتتعرف بدري</b><p>أي رسالة فشلت بتظهر فورًا وتقدر تعيد إرسالها.</p></div></div>
-        <div class="v reveal d3"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>بياناتك تحت إيدك</b><p>كل حاجة على سيرفراتك، بصلاحيات وسجل تدقيق.</p></div></div>
+        <div class="v reveal"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b data-i18n="value1.t">ربط أسرع</b><p data-i18n="value1.d">واجهة جديدة بتتعمل بالإعدادات من البوابة بدل مشروع برمجة.</p></div></div>
+        <div class="v reveal d1"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b data-i18n="value2.t">إدخال يدوي أقل</b><p data-i18n="value2.d">بيانات المريض والطلب بتتنقل أوتوماتيك بين الأنظمة.</p></div></div>
+        <div class="v reveal d2"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b data-i18n="value3.t">مشاكل بتتعرف بدري</b><p data-i18n="value3.d">أي رسالة فشلت بتظهر فورًا وتقدر تعيد إرسالها.</p></div></div>
+        <div class="v reveal d3"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b data-i18n="value4.t">بياناتك تحت إيدك</b><p data-i18n="value4.d">كل حاجة على سيرفراتك، بصلاحيات وسجل تدقيق.</p></div></div>
       </div>
     </div>
     <div class="panel reveal d1">
-      <h3>نبدأ مع بعض إزاي؟</h3>
+      <h3 data-i18n="start.title">نبدأ مع بعض إزاي؟</h3>
       <ol>
-        <li><b>مكالمة وعرض تجريبي:</b> نوريك المنتج شغّال على سيناريو المستشفى عندك.</li>
-        <li><b>تحليل الأنظمة:</b> نحدد الأنظمة والرسائل المطلوب ربطها.</li>
-        <li><b>إعداد واختبار:</b> نجهّز الواجهات ونختبرها ببيانات تجريبية.</li>
-        <li><b>تشغيل ومتابعة:</b> نشغّل على بيئتك ونفضل معاك في الدعم.</li>
+        <li data-i18n="start1"><b>مكالمة وعرض تجريبي:</b> نوريك المنتج شغّال على سيناريو المستشفى عندك.</li>
+        <li data-i18n="start2"><b>تحليل الأنظمة:</b> نحدد الأنظمة والرسائل المطلوب ربطها.</li>
+        <li data-i18n="start3"><b>إعداد واختبار:</b> نجهّز الواجهات ونختبرها ببيانات تجريبية.</li>
+        <li data-i18n="start4"><b>تشغيل ومتابعة:</b> نشغّل على بيئتك ونفضل معاك في الدعم.</li>
       </ol>
-      <div class="cta" style="margin-top:26px"><a class="btn btn-acc" href="#contact">احجز عرض تجريبي</a></div>
+      <div class="cta" style="margin-top:26px"><a class="btn btn-acc" href="#contact" data-i18n="start.btn">احجز عرض تجريبي</a></div>
     </div>
   </div>
 </section>
@@ -379,33 +404,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="problem" id="faq">
   <div class="wrap" style="max-width:880px">
     <div class="head reveal">
-      <span class="eyebrow">أسئلة شائعة</span>
-      <h2>أسئلة بتتسأل كتير</h2>
+      <span class="eyebrow" data-i18n="faq.eyebrow">أسئلة شائعة</span>
+      <h2 data-i18n="faq.title">أسئلة بتتسأل كتير</h2>
     </div>
-    <details class="reveal"><summary>هل بيشتغل مع نظام المستشفى اللي عندنا؟</summary><p>لو النظام بيدعم HL7 v2 أو FHIR R4 (وده حال أغلب أنظمة HIS و RIS و LIS)، يقدر MedBridge يربطه. ونقدر نتأكد في العرض التجريبي على رسائل من نظامك.</p></details>
-    <details class="reveal"><summary>البيانات بتتخزن فين؟</summary><p>على سيرفراتك انت: Windows Server و SQL Server داخل شبكة المستشفى. مفيش أي اعتماد على سحابة خارجية.</p></details>
-    <details class="reveal"><summary>محتاجين مبرمجين عشان نستخدمه؟</summary><p>لا. الواجهات وقواعد التوجيه والتحويل بتتعمل من البوابة. فريق الـ IT بيقدر يديره بعد تدريب بسيط، ولو احتجت تحويل خاص جدًا فيه نظام إضافات.</p></details>
-    <details class="reveal"><summary>بيدعم الأسماء بالعربي؟</summary><p>أيوه، الرسائل بتتعامل بترميز UTF-8، فالأسماء والنصوص العربية بتتنقل زي ما هي.</p></details>
-    <details class="reveal"><summary>لو رسالة فشلت هيحصل إيه؟</summary><p>MedBridge بيعيد المحاولة أوتوماتيك حسب الإعدادات، ولو فضلت فاشلة بتتنقل لقائمة الرسائل المتعثرة وتظهر في المتابعة، وتقدر تعيد إرسالها بعد حل المشكلة.</p></details>
+    <details class="reveal"><summary data-i18n="faq1.q">هل بيشتغل مع نظام المستشفى اللي عندنا؟</summary><p data-i18n="faq1.a">لو النظام بيدعم HL7 v2 أو FHIR R4 (وده حال أغلب أنظمة HIS و RIS و LIS)، يقدر MedBridge يربطه. ونقدر نتأكد في العرض التجريبي على رسائل من نظامك.</p></details>
+    <details class="reveal"><summary data-i18n="faq2.q">البيانات بتتخزن فين؟</summary><p data-i18n="faq2.a">على سيرفراتك انت: Windows Server و SQL Server داخل شبكة المستشفى. مفيش أي اعتماد على سحابة خارجية.</p></details>
+    <details class="reveal"><summary data-i18n="faq3.q">محتاجين مبرمجين عشان نستخدمه؟</summary><p data-i18n="faq3.a">لا. الواجهات وقواعد التوجيه والتحويل بتتعمل من البوابة. فريق الـ IT بيقدر يديره بعد تدريب بسيط، ولو احتجت تحويل خاص جدًا فيه نظام إضافات.</p></details>
+    <details class="reveal"><summary data-i18n="faq4.q">بيدعم الأسماء بالعربي؟</summary><p data-i18n="faq4.a">أيوه، الرسائل بتتعامل بترميز UTF-8، فالأسماء والنصوص العربية بتتنقل زي ما هي.</p></details>
+    <details class="reveal"><summary data-i18n="faq5.q">لو رسالة فشلت هيحصل إيه؟</summary><p data-i18n="faq5.a">MedBridge بيعيد المحاولة أوتوماتيك حسب الإعدادات، ولو فضلت فاشلة بتتنقل لقائمة الرسائل المتعثرة وتظهر في المتابعة، وتقدر تعيد إرسالها بعد حل المشكلة.</p></details>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact" id="contact"><span id="demo"></span>
   <div class="wrap">
-    <h2 class="reveal">جاهز تخلّي أنظمتك تتكلم مع بعض؟</h2>
-    <p class="lead reveal d1">اطلب عرض تجريبي مجاني ونوريك MedBridge شغّال على سيناريو المستشفى عندك.</p>
+    <h2 class="reveal" data-i18n="contact.title">جاهز تخلّي أنظمتك تتكلم مع بعض؟</h2>
+    <p class="lead reveal d1" data-i18n="contact.lead">اطلب عرض تجريبي مجاني ونوريك MedBridge شغّال على سيناريو المستشفى عندك.</p>
     <div class="ways">
-      <a class="way reveal" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 20z"/><path d="M9 10c.5 2 2 3.5 4 4l1.3-1.3 2 1-.5 1.8C12 16 8 12 8.5 8.2l1.8-.5 1 2z"/></svg><span>واتساب</span><b>01067416624</b></a>
-      <a class="way reveal d1" href="tel:+201067416624"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>اتصل بينا</span><b>01067416624</b></a>
-      <a class="way reveal d2" href="mailto:bassamramadan964@gmail.com?subject=%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20MedBridge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>إيميل</span><b>bassamramadan964@gmail.com</b></a>
+      <a class="way reveal" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" data-i18n-href="link.wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 20z"/><path d="M9 10c.5 2 2 3.5 4 4l1.3-1.3 2 1-.5 1.8C12 16 8 12 8.5 8.2l1.8-.5 1 2z"/></svg><span data-i18n="contact.wa">واتساب</span><b data-i18n="contact.phone">01067416624</b></a>
+      <a class="way reveal d1" href="tel:+201067416624"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="contact.call">اتصل بينا</span><b data-i18n="contact.phone">01067416624</b></a>
+      <a class="way reveal d2" href="mailto:bassamramadan964@gmail.com?subject=%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20MedBridge" data-i18n-href="link.mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-i18n="contact.email">إيميل</span><b>bassamramadan964@gmail.com</b></a>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> MedBridge · محرّك التكامل الطبي</span><span dir="ltr">HL7 v2 · FHIR R4 · On-premises</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> MedBridge · <span data-i18n="footer.tag">محرّك التكامل الطبي</span></span><span dir="ltr">HL7 v2 · FHIR R4 · On-premises</span></div></footer>
 
-<a class="wa" href="https://wa.me/201067416624" target="_blank" rel="noopener" aria-label="كلّمنا واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+<a class="wa" href="https://wa.me/201067416624" target="_blank" rel="noopener" aria-label="كلّمنا واتساب" data-i18n-aria="hero.wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
 
 <script>
 {
@@ -420,6 +445,151 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   addEventListener("resize", () => { if (innerWidth > 900) setMenu(false); });
+
+  // Languages: Arabic is the page's own text; English comes from this dictionary.
+  const EN = {
+    "meta.title": "MedBridge | HL7 & FHIR healthcare integration engine",
+    "meta.desc": "MedBridge is an on-premises healthcare integration engine that connects your HIS with radiology (RIS), laboratory and any other system using HL7 v2 and FHIR R4.",
+    "lang.aria": "التحويل إلى العربية",
+    "lang.long": "العربية",
+    "lang.short": "عربي",
+    "nav.sections": "Sections",
+    "nav.menu": "Menu",
+    "nav.who": "Who it’s for",
+    "nav.how": "How it works",
+    "nav.features": "Features",
+    "nav.faq": "FAQ",
+    "nav.faqLong": "FAQ",
+    "nav.contact": "Contact us",
+    "nav.demo": "Request a demo",
+    "hero.title": "Make your hospital systems <span>work as one</span>",
+    "hero.lead": "MedBridge is a healthcare integration engine that connects your HIS with radiology, laboratory and every other system. It receives each message, validates it, transforms it and delivers it to the right destination — while you track every message in real time.",
+    "hero.wa": "Talk to us on WhatsApp",
+    "hero.how": "See how it works",
+    "hero.scene": "Animation: an order travels from the hospital system through MedBridge to radiology, and the result returns",
+    "scene.his": "Hospital",
+    "scene.ris": "Radiology",
+    "scene.lis": "Laboratory",
+    "scene.fhir": "Modern apps",
+    "problem.eyebrow": "The challenge",
+    "problem.title": "Every system speaks a different language",
+    "problem.lead": "When systems can’t exchange data, work falls back to paper and phone calls — costing time, money and quality of care.",
+    "pain1.t": "The same data, keyed in again and again",
+    "pain1.d": "Staff re-enter patient and order details into each system by hand, and every entry is another chance for error.",
+    "pain2.t": "Results delayed or lost",
+    "pain2.d": "The radiology or lab report is ready, but it doesn’t reach the physician on time — and no one knows where it stopped.",
+    "pain3.t": "Every new interface is a software project",
+    "pain3.d": "Each new device or system needs custom code, and even small changes take weeks of effort.",
+    "pain4.t": "No visibility into data flow",
+    "pain4.d": "When a message fails, nobody finds out until a patient or physician complains.",
+    "who.eyebrow": "Who it’s for",
+    "who.title": "Built for every organization that needs its systems working as one team",
+    "who1.t": "Hospitals and medical centers",
+    "who1.d": "Connect your HIS with radiology, laboratory, pharmacy and every other system from a single place.",
+    "who2.t": "Imaging centers and laboratories",
+    "who2.d": "Receive orders from referring hospitals automatically and return results and reports with no manual steps.",
+    "who3.t": "Healthcare IT teams",
+    "who3.d": "Manage every interface, monitor traffic and resend messages from one portal instead of scattered scripts.",
+    "who4.t": "Healthcare software vendors",
+    "who4.d": "Connect your product to any hospital quickly and support HL7 and FHIR without building an engine from scratch.",
+    "how.eyebrow": "How it works",
+    "how.title": "From the moment a message arrives until the result comes back",
+    "how.lead": "Every message passes through the same pipeline, and every step is recorded and visible.",
+    "step1.t": "Receive",
+    "step1.d": "From any system over MLLP, HTTP or FHIR, with an immediate ACK.",
+    "step2.t": "Validate",
+    "step2.d": "Checks structure, blocks duplicates and filters out what isn’t needed.",
+    "step3.t": "Transform",
+    "step3.d": "HL7 ⇄ FHIR, with field and code mapping through rules and lookup tables.",
+    "step4.t": "Route",
+    "step4.d": "Visual routing rules decide exactly where each message goes.",
+    "step5.t": "Deliver & track",
+    "step5.d": "Ordered delivery, automatic retries and tracking through to acknowledgement.",
+    "feat.eyebrow": "Features",
+    "feat.title": "Everything healthcare integration needs, in one product",
+    "feat1.t": "Complete HL7 v2",
+    "feat1.d": "Send and receive over MLLP with structural validation, covering ADT, ORM, ORU and more, with automatic ACKs.",
+    "feat2.t": "FHIR R4",
+    "feat2.d": "Convert HL7 to FHIR and back — patients, orders and reports — and exchange FHIR resources over REST.",
+    "feat3.t": "Visual interface designer",
+    "feat3.d": "Lay out message flows, routing conditions and transformation rules on screen — no code required.",
+    "feat4.t": "No message left behind",
+    "feat4.d": "Automatic retries, a dead-letter queue and one-click replay, with a full record of who did what.",
+    "feat5.t": "Real-time monitoring",
+    "feat5.d": "A live dashboard for every interface, plus a message explorer to search by patient or order number and follow each message end to end.",
+    "feat6.t": "Conversion Studio",
+    "feat6.d": "Preview PDFs straight from Base64, encode files to Base64, convert HL7 ⇄ FHIR and download the result in seconds.",
+    "feat7.t": "Security and privacy",
+    "feat7.d": "Role-based access, encrypted connection settings, PHI masking in logs and a full audit trail of every action.",
+    "feat8.t": "Runs on your servers",
+    "feat8.d": "Deployed inside your hospital on Windows Server, SQL Server and IIS. Your data never leaves your network.",
+    "feat9.t": "Extensible",
+    "feat9.d": "Plugins for custom transformations, and direct SQL Server integration — only with your authorization, and fully documented.",
+    "value.eyebrow": "What you gain",
+    "value.title": "Less time, fewer errors, full control",
+    "value1.t": "Faster integration",
+    "value1.d": "New interfaces are configured in the portal, not built as software projects.",
+    "value2.t": "Less manual data entry",
+    "value2.d": "Patient and order data flows between systems automatically.",
+    "value3.t": "Issues caught early",
+    "value3.d": "Any failed message surfaces immediately and can be resent.",
+    "value4.t": "Your data stays yours",
+    "value4.d": "Everything runs on your own servers, with role-based access and an audit trail.",
+    "start.title": "How we get started",
+    "start1": "<b>Discovery call and live demo:</b> we show you the product running on your hospital’s own scenario.",
+    "start2": "<b>Systems assessment:</b> we identify the systems and messages to integrate.",
+    "start3": "<b>Configuration and testing:</b> we set up the interfaces and validate them with test data.",
+    "start4": "<b>Go-live and support:</b> we launch in your environment and stay with you for ongoing support.",
+    "start.btn": "Book a demo",
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Frequently asked questions",
+    "faq1.q": "Will it work with our hospital system?",
+    "faq1.a": "If your system supports HL7 v2 or FHIR R4 — as most HIS, RIS and LIS products do — MedBridge can connect it. We can confirm this during the demo using messages from your own system.",
+    "faq2.q": "Where is our data stored?",
+    "faq2.a": "On your own servers: Windows Server and SQL Server inside the hospital network. There is no dependency on any external cloud.",
+    "faq3.q": "Do we need developers to use it?",
+    "faq3.a": "No. Interfaces, routing rules and transformations are configured in the portal. Your IT team can run it after short training, and a plugin system covers highly specialized transformations.",
+    "faq4.q": "Does it support Arabic names?",
+    "faq4.a": "Yes. Messages are processed in UTF-8, so Arabic names and text are delivered exactly as entered.",
+    "faq5.q": "What happens if a message fails?",
+    "faq5.a": "MedBridge retries automatically based on your settings. If it still fails, the message moves to the dead-letter queue and appears in monitoring, and you can resend it once the issue is resolved.",
+    "contact.title": "Ready to connect your systems?",
+    "contact.lead": "Request a free demo and we’ll show you MedBridge running on your hospital’s own scenario.",
+    "contact.wa": "WhatsApp",
+    "contact.call": "Call us",
+    "contact.email": "Email",
+    "contact.phone": "+20 106 741 6624",
+    "footer.tag": "Healthcare integration engine",
+    "link.wa": "https://wa.me/201067416624?text=Hello%2C%20I%20would%20like%20a%20MedBridge%20demo",
+    "link.mail": "mailto:bassamramadan964@gmail.com?subject=MedBridge%20demo%20request"
+  };
+  const AR = {}, root = document.documentElement;
+  const nodes = (a) => document.querySelectorAll('[' + a + ']');
+  nodes('data-i18n').forEach((el) => { AR[el.dataset.i18n] = el.innerHTML; });
+  nodes('data-i18n-aria').forEach((el) => { AR[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+  nodes('data-i18n-href').forEach((el) => { AR[el.dataset.i18nHref] = el.getAttribute('href'); });
+  AR['meta.title'] = document.title;
+  const metaDesc = document.querySelector('meta[name=description]');
+  AR['meta.desc'] = metaDesc.content;
+  AR['lang.aria'] = 'Switch to English'; AR['lang.long'] = 'English'; AR['lang.short'] = 'EN';
+  const applyLang = (lang, save) => {
+    const d = lang === 'en' ? EN : AR;
+    root.lang = lang; root.dir = lang === 'en' ? 'ltr' : 'rtl';
+    nodes('data-i18n').forEach((el) => { const v = d[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+    nodes('data-i18n-aria').forEach((el) => { const v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
+    nodes('data-i18n-href').forEach((el) => { const v = d[el.dataset.i18nHref]; if (v != null) el.setAttribute('href', v); });
+    document.title = d['meta.title']; metaDesc.content = d['meta.desc'];
+    if (save) {
+      try { localStorage.setItem('mb-lang', lang); } catch (e) {}
+      const u = new URL(location.href);
+      if (lang === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    }
+  };
+  let lang = 'ar';
+  try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mb-lang') || 'ar'; } catch (e) {}
+  applyLang(lang === 'en' ? 'en' : 'ar', false);
+  document.getElementById('langBtn').addEventListener('click', () => { setMenu(false); applyLang(root.lang === 'en' ? 'ar' : 'en', true); });
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }, { threshold: 0.15 });
