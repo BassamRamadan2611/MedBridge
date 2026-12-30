@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedBridge | محرّك التكامل الطبي HL7 و FHIR</title>
+<meta name="description" content="MedBridge محرّك تكامل طبي بيربط نظام المستشفى (HIS) بالأشعة (RIS) والمعامل وأي نظام تاني باستخدام HL7 v2 و FHIR R4، ويشتغل على سيرفراتك.">
+<meta property="og:title" content="MedBridge | خلّي أنظمة المستشفى تتكلم مع بعض">
+<meta property="og:description" content="محرّك تكامل طبي HL7 v2 و FHIR R4: استقبال، تحقق، تحويل، توجيه، ومتابعة لحظية لكل رسالة. على سيرفراتك وبياناتك عندك.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/poster.jpg">
+<meta name="theme-color" content="#0a5f6a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b24;--muted:#4b5d68;--teal:#0b7480;--teal-2:#14a3b3;--deep:#062a2e;--night:#041d20;--mint:#e3f4f5;--acc:#ff6a48;--line:#dbe7ea;--paper:#ffffff;--soft:#f3f8f9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:17px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.eyebrow{display:inline-block;font-weight:700;color:var(--teal);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px rgba(255,106,72,.7)}
+.btn-ghost{border:2px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+section{padding:96px 0}
+.head{max-width:760px;margin-bottom:48px}
+.head .lead{margin-top:14px}
+
+/* nav */
+header.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.nav.solid{background:rgba(4,29,32,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:22px;direction:ltr}
+.brand svg{width:36px;height:36px}
+.brand b{color:#5fd3de}
+.links{display:flex;gap:26px;color:#cfe7ea;font-weight:600}
+.links a{text-decoration:none}
+.links a:hover{color:#fff}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#0d5a62 0%,transparent 60%),linear-gradient(160deg,var(--deep),var(--night));color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.5px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:900}
+.hero h1 span{color:#5fd3de}
+.hero .lead{color:#c3dfe2;margin-top:20px;font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;direction:ltr;justify-content:flex-end}
+.chip{border:1px solid rgba(95,211,222,.45);color:#bfeff3;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.scene{position:relative;aspect-ratio:1/0.82;width:100%}
+.scene svg{width:100%;height:100%;overflow:visible}
+.node rect{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.22)}
+.node text{fill:#fff;font-weight:900;font-family:Cairo,sans-serif}
+.node .sub{fill:#9ccfd4;font-weight:600}
+.core rect{fill:rgba(20,163,179,.16);stroke:#14a3b3;stroke-width:2.5}
+.wire{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2;stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* problem */
+.problem{background:var(--soft)}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}section{padding:72px 0}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;margin:0 auto}}
+.pain{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.pain i{flex:none;width:42px;height:42px;border-radius:12px;background:#ffe9e3;color:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px}
+.pain p{color:var(--muted)}
+.pain b{display:block;color:var(--ink);font-size:18px;margin-bottom:2px}
+
+/* audience */
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -28px rgba(6,42,46,.45);border-color:#b9dde1}
+.ico{width:58px;height:58px;border-radius:16px;background:var(--mint);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);margin-top:8px}
+
+/* how */
+.how{background:linear-gradient(180deg,var(--deep),var(--night));color:#fff}
+.how .lead{color:#b8d9dc}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.steps::before{content:"";position:absolute;top:34px;right:8%;left:8%;height:3px;background:linear-gradient(90deg,#14a3b3,#5fd3de);opacity:.35}
+.step{position:relative;text-align:center}
+.step .n{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:var(--night);border:3px solid #14a3b3;color:#5fd3de;position:relative;z-index:1}
+.step.lit .n{background:#14a3b3;color:var(--night);box-shadow:0 0 0 10px rgba(20,163,179,.18)}
+.step h3{font-size:19px}
+.step p{color:#b8d9dc;font-size:15.5px;margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}.step{display:grid;grid-template-columns:68px 1fr;gap:16px;text-align:start;align-items:center}.step .n{margin:0}}
+
+/* features */
+.feat{display:flex;flex-direction:column}
+.feat .tag{align-self:flex-start;margin-top:auto;padding-top:16px;font-size:14px;font-weight:700;color:var(--teal);direction:ltr}
+
+/* video */
+.video{background:var(--soft)}
+.player{border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(6,42,46,.6);background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%;object-fit:cover}
+
+/* value */
+.value{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.vlist{display:grid;gap:14px}
+.v{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--soft)}
+.v svg{flex:none;width:26px;height:26px;stroke:var(--teal);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.v b{display:block}
+.v p{color:var(--muted);font-size:16px}
+.panel{background:linear-gradient(160deg,var(--deep),var(--night));color:#fff;border-radius:26px;padding:34px}
+.panel h3{font-size:24px}
+.panel ol{margin:18px 0 0;padding:0 22px 0 0;display:grid;gap:12px;color:#c8e4e7}
+.panel ol b{color:#fff}
+@media(max-width:900px){.value{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:16px;padding:6px 22px;background:#fff}
+details+details{margin-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding-bottom:16px}
+
+/* contact */
+.contact{background:radial-gradient(900px 500px at 15% 0%,#0d5a62,transparent 60%),linear-gradient(160deg,var(--deep),var(--night));color:#fff;text-align:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact .lead{color:#c3dfe2;margin:16px auto 0}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.way{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:background .2s,transform .2s}
+.way:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.way svg{width:34px;height:34px;stroke:#5fd3de;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.way span{color:#a9cfd3;font-size:15px}
+.way b{direction:ltr;font-size:19px;overflow-wrap:anywhere}
+@media(max-width:800px){.ways{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--night);color:#8fb3b8;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.wa{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);animation:bob 3s ease-in-out infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MedBridge">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#14a3b3"/><stop offset="1" stop-color="#0a5f6a"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M6 21c3-7.5 17-7.5 20 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M6 17h5l2-4 3 8 2.5-5H26" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Med<b>Bridge</b></span>
+    </a>
+    <nav class="links" aria-label="الأقسام">
+      <a href="#who">لمين؟</a><a href="#how">شغّالة إزاي؟</a><a href="#features">المميزات</a><a href="#video">الفيديو</a><a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn btn-acc" href="#contact">اطلب عرض تجريبي</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="reveal">خلّي أنظمة المستشفى <span>تتكلم مع بعض</span></h1>
+      <p class="lead reveal d1">MedBridge محرّك تكامل طبي بيربط نظام المستشفى بالأشعة والمعامل وأي نظام تاني. بيستقبل الرسائل، يتأكد منها، يحوّلها، ويوصّلها للمكان الصح، وانت متابع كل رسالة لحظة بلحظة.</p>
+      <div class="cta reveal d2">
+        <a class="btn btn-acc" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
+          كلّمنا واتساب</a>
+        <a class="btn btn-ghost" href="#how">شوف بيشتغل إزاي</a>
+      </div>
+      <div class="chips reveal d3"><span class="chip">HL7 v2</span><span class="chip">FHIR R4</span><span class="chip">MLLP</span><span class="chip">HTTP / REST</span><span class="chip">SQL Server</span></div>
+    </div>
+
+    <div class="scene reveal d2" aria-label="رسم متحرك: رسالة من نظام المستشفى تمر عبر MedBridge إلى نظام الأشعة والنتيجة ترجع">
+      <svg viewBox="0 0 560 460" role="img">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <path id="p1" d="M470 110 C 400 110, 360 230, 280 230"/>
+          <path id="p2" d="M280 230 C 200 230, 160 110, 90 110"/>
+          <path id="p3" d="M90 350 C 160 350, 200 230, 280 230"/>
+          <path id="p4" d="M280 230 C 360 230, 400 350, 470 350"/>
+          <path id="p5" d="M90 110 C 160 110, 200 230, 280 230"/>
+          <path id="p6" d="M280 230 C 360 230, 400 110, 470 110"/>
+        </defs>
+        <use href="#p1" class="wire"/><use href="#p2" class="wire"/><use href="#p3" class="wire"/><use href="#p4" class="wire"/>
+
+        <g class="node float"><rect x="410" y="62" width="130" height="96" rx="20"/><text x="475" y="108" text-anchor="middle" font-size="28">HIS</text><text class="sub" x="475" y="136" text-anchor="middle" font-size="15">المستشفى</text></g>
+        <g class="node float" style="animation-delay:-2s"><rect x="20" y="62" width="130" height="96" rx="20"/><text x="85" y="108" text-anchor="middle" font-size="28">RIS</text><text class="sub" x="85" y="136" text-anchor="middle" font-size="15">الأشعة</text></g>
+        <g class="node float" style="animation-delay:-4s"><rect x="20" y="302" width="130" height="96" rx="20"/><text x="85" y="348" text-anchor="middle" font-size="28">LIS</text><text class="sub" x="85" y="376" text-anchor="middle" font-size="15">المعمل</text></g>
+        <g class="node float" style="animation-delay:-1s"><rect x="410" y="302" width="130" height="96" rx="20"/><text x="475" y="348" text-anchor="middle" font-size="26">FHIR</text><text class="sub" x="475" y="376" text-anchor="middle" font-size="15">أنظمة حديثة</text></g>
+
+        <g class="core">
+          <circle cx="280" cy="230" r="98" fill="rgba(20,163,179,.08)" class="pulse"/>
+          <rect x="196" y="176" width="168" height="108" rx="26"/>
+          <g transform="translate(250 190) scale(1.9)" fill="none"><path d="M3 21c3-7.5 17-7.5 20 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M3 17h5l2-4 3 8 2.5-5H23" stroke="#5fd3de" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="280" y="268" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Cairo,sans-serif" direction="ltr">MedBridge</text>
+        </g>
+
+        <!-- order: HIS → MedBridge → RIS -->
+        <circle r="8" fill="#ff6a48" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.4;1" calcMode="linear"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4;0.41;1" dur="5s" repeatCount="indefinite"/></circle>
+        <circle r="8" fill="#ff6a48" filter="url(#glow)" opacity="0"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.45;0.8;1" calcMode="linear"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.8;0.81;1" dur="5s" repeatCount="indefinite"/></circle>
+        <!-- result: RIS → MedBridge → HIS -->
+        <circle r="7" fill="#5fd3de" filter="url(#glow)" opacity="0"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" keyPoints="1;0;0" keyTimes="0;0.4;1" calcMode="linear"><mpath href="#p2"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4;0.41;1" dur="5s" begin="2.5s" repeatCount="indefinite"/></circle>
+        <circle r="7" fill="#5fd3de" filter="url(#glow)" opacity="0"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" keyPoints="1;1;0;0" keyTimes="0;0.45;0.8;1" calcMode="linear"><mpath href="#p1"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.8;0.81;1" dur="5s" begin="2.5s" repeatCount="indefinite"/></circle>
+        <!-- lab -->
+        <circle r="6" fill="#ffd166" filter="url(#glow)" opacity="0"><animateMotion dur="6s" begin="1s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.4;1" calcMode="linear"><mpath href="#p3"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.4;0.41;1" dur="6s" begin="1s" repeatCount="indefinite"/></circle>
+        <circle r="6" fill="#ffd166" filter="url(#glow)" opacity="0"><animateMotion dur="6s" begin="1s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.45;0.8;1" calcMode="linear"><mpath href="#p4"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.8;0.81;1" dur="6s" begin="1s" repeatCount="indefinite"/></circle>
+
+        <g font-family="Cairo,sans-serif" font-size="14" font-weight="700">
+          <rect x="330" y="150" width="96" height="28" rx="14" fill="rgba(255,106,72,.18)"/><text x="378" y="169" text-anchor="middle" fill="#ffb4a3" direction="ltr">ORM^O01</text>
+          <rect x="134" y="150" width="96" height="28" rx="14" fill="rgba(95,211,222,.16)"/><text x="182" y="169" text-anchor="middle" fill="#bfeff3" direction="ltr">ORU^R01</text>
+          <rect x="232" y="306" width="96" height="28" rx="14" fill="rgba(255,255,255,.08)"/><text x="280" y="325" text-anchor="middle" fill="#d8ecee" direction="ltr">ACK ✓</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">المشكلة</span>
+      <h2>كل نظام عندك بيتكلم لغة مختلفة</h2>
+      <p class="lead">ولما الأنظمة متتكلمش مع بعض، الشغل بيرجع للورق والتليفون، والوقت والفلوس بيضيعوا.</p>
+    </div>
+    <div class="grid g2">
+      <div class="pain reveal"><i>!</i><div><b>بيانات بتتكتب أكتر من مرة</b><p>الموظف بيدخّل بيانات المريض والطلب في كل نظام بإيده، ومع كل مرة فيه احتمال غلطة.</p></div></div>
+      <div class="pain reveal d1"><i>!</i><div><b>نتايج بتتأخر أو بتضيع</b><p>تقرير الأشعة أو المعمل جاهز، بس مبيوصلش للدكتور في الوقت الصح، ومحدش عارف وقف فين.</p></div></div>
+      <div class="pain reveal d2"><i>!</i><div><b>كل ربط جديد مشروع برمجة</b><p>كل جهاز أو نظام جديد محتاج كود مخصوص، وأي تعديل بسيط بياخد وقت ومجهود.</p></div></div>
+      <div class="pain reveal d3"><i>!</i><div><b>مفيش رؤية لحركة البيانات</b><p>لما رسالة تفشل، محدش بيعرف إلا لما مريض أو دكتور يشتكي.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">لمين بالظبط؟</span>
+      <h2>معمول لكل جهة محتاجة أنظمتها تشتغل كفريق واحد</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V7h16v14M2 21h20M10 21v-4h4v4M12 9v4M10 11h4"/></svg></div><h3>المستشفيات والمراكز الطبية</h3><p>تربط نظام المستشفى بالأشعة والمعامل والصيدلية وأي نظام تاني من مكان واحد.</p></div>
+      <div class="card reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-4 3 2 4-5"/></svg></div><h3>مراكز الأشعة والمعامل</h3><p>تستقبل الطلبات أوتوماتيك من المستشفيات وترجّع النتايج والتقارير من غير تدخل يدوي.</p></div>
+      <div class="card reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></div><h3>فرق الـ IT في القطاع الصحي</h3><p>تدير كل الربط والمتابعة وإعادة الإرسال من بوابة واحدة بدل سكريبتات متفرقة.</p></div>
+      <div class="card reveal d3"><div class="ico"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>شركات البرمجيات الطبية</h3><p>تربط منتجها بأي مستشفى بسرعة، وتدعم HL7 و FHIR من غير ما تبني محرّك من الصفر.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" style="color:#5fd3de">شغّالة إزاي؟</span>
+      <h2>من لحظة ما الرسالة توصل لحد ما النتيجة ترجع</h2>
+      <p class="lead">كل رسالة بتعدّي على نفس الخطوات، وكل خطوة متسجّلة وتقدر تشوفها.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="n">1</div><h3>تستقبل</h3><p>من أي نظام عبر MLLP أو HTTP أو FHIR، وترد فورًا بـ ACK.</p></div>
+      <div class="step reveal d1"><div class="n">2</div><h3>تتحقق</h3><p>تتأكد إن الرسالة سليمة وتمنع التكرار وتفلتر اللي مش مطلوب.</p></div>
+      <div class="step reveal d2"><div class="n">3</div><h3>تحوّل</h3><p>HL7 ⇄ FHIR، وتعدّل الحقول والأكواد بقواعد وجداول ترجمة.</p></div>
+      <div class="step reveal d3"><div class="n">4</div><h3>توجّه</h3><p>قواعد توجيه بشروط بصرية تحدد كل رسالة تروح لمين.</p></div>
+      <div class="step reveal d4"><div class="n">5</div><h3>تسلّم وتتابع</h3><p>توصيل بالترتيب، إعادة محاولة تلقائية، ومتابعة لحد التأكيد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">المميزات</span>
+      <h2>كل اللي تحتاجه للتكامل الطبي في منتج واحد</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>HL7 v2 كامل</h3><p>استقبال وإرسال عبر MLLP، تحقق من البنية، ورسائل ADT و ORM و ORU وغيرها مع ACK أوتوماتيك.</p><span class="tag">HL7 v2 · MLLP · ACK</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>FHIR R4</h3><p>تحويل HL7 إلى FHIR والعكس: المريض والطلبات والتقارير، وإرسال واستقبال FHIR عبر REST.</p><span class="tag">FHIR R4 · REST</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/></svg></div><h3>مصمّم بصري للربط</h3><p>ترسم مسار الرسائل وتكتب شروط التوجيه وقواعد التحويل من الشاشة، من غير كتابة كود.</p><span class="tag">Designer · Routing</span></div>
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3>ولا رسالة تضيع</h3><p>إعادة محاولة تلقائية، قائمة للرسائل المتعثرة، وإعادة إرسال بضغطة زرار مع تسجيل مين عمل إيه.</p><span class="tag">Retry · Replay</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>متابعة لحظية</h3><p>لوحة تحكم بحالة كل واجهة، ومستكشف رسائل تبحث فيه برقم المريض أو الطلب وتشوف رحلة الرسالة كاملة.</p><span class="tag">Dashboard · Explorer</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 17 3 12l4-5M17 7l4 5-4 5"/><path d="M14 5l-4 14"/></svg></div><h3>استوديو التحويل</h3><p>اعرض PDF من Base64 مباشرة، حوّل ملفات لـ Base64، و HL7 ⇄ FHIR، وحمّل النتيجة في ثواني.</p><span class="tag">Base64 · PDF · HL7 · FHIR</span></div>
+      <div class="card feat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>أمان وخصوصية</h3><p>صلاحيات حسب الدور، تشفير بيانات الاتصال، إخفاء بيانات المرضى في السجلات، وسجل تدقيق لكل عملية.</p><span class="tag">RBAC · Audit · PHI masking</span></div>
+      <div class="card feat reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M8 6h.01M8 12h.01M8 18h.01"/></svg></div><h3>على سيرفراتك</h3><p>يشتغل داخل المستشفى على Windows Server و SQL Server و IIS. بياناتك ما بتخرجش برّه.</p><span class="tag">On-premises · SQL Server</span></div>
+      <div class="card feat reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></div><h3>قابل للتوسع</h3><p>إضافات (Plugins) لتحويلات خاصة، وربط مباشر بقواعد بيانات SQL Server بإذنك وبشكل موثّق.</p><span class="tag">Plugins · Adapters</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="video" id="video">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">دقيقة واحدة</span>
+      <h2>شوف MedBridge في دقيقة</h2>
+    </div>
+    <div class="player reveal">
+      <video controls preload="none" playsinline poster="assets/poster.jpg">
+        <source src="assets/MedBridge-promo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap value">
+    <div>
+      <div class="head reveal" style="margin-bottom:28px">
+        <span class="eyebrow">هتكسب إيه؟</span>
+        <h2>وقت أقل، أخطاء أقل، وتحكم كامل</h2>
+      </div>
+      <div class="vlist">
+        <div class="v reveal"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>ربط أسرع</b><p>واجهة جديدة بتتعمل بالإعدادات من البوابة بدل مشروع برمجة.</p></div></div>
+        <div class="v reveal d1"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>إدخال يدوي أقل</b><p>بيانات المريض والطلب بتتنقل أوتوماتيك بين الأنظمة.</p></div></div>
+        <div class="v reveal d2"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>مشاكل بتتعرف بدري</b><p>أي رسالة فشلت بتظهر فورًا وتقدر تعيد إرسالها.</p></div></div>
+        <div class="v reveal d3"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg><div><b>بياناتك تحت إيدك</b><p>كل حاجة على سيرفراتك، بصلاحيات وسجل تدقيق.</p></div></div>
+      </div>
+    </div>
+    <div class="panel reveal d1">
+      <h3>نبدأ مع بعض إزاي؟</h3>
+      <ol>
+        <li><b>مكالمة وعرض تجريبي:</b> نوريك المنتج شغّال على سيناريو المستشفى عندك.</li>
+        <li><b>تحليل الأنظمة:</b> نحدد الأنظمة والرسائل المطلوب ربطها.</li>
+        <li><b>إعداد واختبار:</b> نجهّز الواجهات ونختبرها ببيانات تجريبية.</li>
+        <li><b>تشغيل ومتابعة:</b> نشغّل على بيئتك ونفضل معاك في الدعم.</li>
+      </ol>
+      <div class="cta" style="margin-top:26px"><a class="btn btn-acc" href="#contact">احجز عرض تجريبي</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="problem" id="faq">
+  <div class="wrap" style="max-width:880px">
+    <div class="head reveal">
+      <span class="eyebrow">أسئلة شائعة</span>
+      <h2>أسئلة بتتسأل كتير</h2>
+    </div>
+    <details class="reveal"><summary>هل بيشتغل مع نظام المستشفى اللي عندنا؟</summary><p>لو النظام بيدعم HL7 v2 أو FHIR R4 (وده حال أغلب أنظمة HIS و RIS و LIS)، يقدر MedBridge يربطه. ونقدر نتأكد في العرض التجريبي على رسائل من نظامك.</p></details>
+    <details class="reveal"><summary>البيانات بتتخزن فين؟</summary><p>على سيرفراتك انت: Windows Server و SQL Server داخل شبكة المستشفى. مفيش أي اعتماد على سحابة خارجية.</p></details>
+    <details class="reveal"><summary>محتاجين مبرمجين عشان نستخدمه؟</summary><p>لا. الواجهات وقواعد التوجيه والتحويل بتتعمل من البوابة. فريق الـ IT بيقدر يديره بعد تدريب بسيط، ولو احتجت تحويل خاص جدًا فيه نظام إضافات.</p></details>
+    <details class="reveal"><summary>بيدعم الأسماء بالعربي؟</summary><p>أيوه، الرسائل بتتعامل بترميز UTF-8، فالأسماء والنصوص العربية بتتنقل زي ما هي.</p></details>
+    <details class="reveal"><summary>لو رسالة فشلت هيحصل إيه؟</summary><p>MedBridge بيعيد المحاولة أوتوماتيك حسب الإعدادات، ولو فضلت فاشلة بتتنقل لقائمة الرسائل المتعثرة وتظهر في المتابعة، وتقدر تعيد إرسالها بعد حل المشكلة.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">جاهز تخلّي أنظمتك تتكلم مع بعض؟</h2>
+    <p class="lead reveal d1">اطلب عرض تجريبي مجاني ونوريك MedBridge شغّال على سيناريو المستشفى عندك.</p>
+    <div class="ways">
+      <a class="way reveal" href="https://wa.me/201067416624?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%84%D9%80%20MedBridge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 20z"/><path d="M9 10c.5 2 2 3.5 4 4l1.3-1.3 2 1-.5 1.8C12 16 8 12 8.5 8.2l1.8-.5 1 2z"/></svg><span>واتساب</span><b>01067416624</b></a>
+      <a class="way reveal d1" href="tel:+201067416624"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>اتصل بينا</span><b>01067416624</b></a>
+      <a class="way reveal d2" href="mailto:bassamramadan964@gmail.com?subject=%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20MedBridge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>إيميل</span><b>bassamramadan964@gmail.com</b></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> MedBridge · محرّك التكامل الطبي</span><span dir="ltr">HL7 v2 · FHIR R4 · On-premises</span></div></footer>
+
+<a class="wa" href="https://wa.me/201067416624" target="_blank" rel="noopener" aria-label="كلّمنا واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  // Light the five steps one after another while the section is on screen.
+  const steps = [...document.querySelectorAll('#steps .step')];
+  let timer = null, i = 0;
+  const stepIo = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => { steps.forEach((s, k) => s.classList.toggle('lit', k === i)); i = (i + 1) % steps.length; }, 1100);
+    } else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+  }, { threshold: 0.3 });
+  stepIo.observe(document.getElementById('steps'));
+}
+</script>
+</body>
+</html>
