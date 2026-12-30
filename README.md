@@ -3,7 +3,7 @@
 Arabic (RTL) marketing page for MedBridge, the HL7 v2 / FHIR R4 integration engine. Static HTML: no build step.
 
 - `docs/index.html`: the page (Cairo font from Google Fonts; animations respect "reduce motion").
-- `docs/assets/MedBridge-promo.mp4`: the one-minute promo video; `assets/poster.jpg` is its poster frame.
+- `docs/assets/poster.jpg`: preview image used when the link is shared.
 - `docs/favicon.svg`: the MedBridge mark.
 
 ## Publish with GitHub Pages
